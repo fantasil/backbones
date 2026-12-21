@@ -2,7 +2,7 @@ from src.fantasil_backbones import Cifar10_CNN_Net
 from src.fantasil_backbones import ConvNeXt
 from src.fantasil_backbones import Resnet
 import torch
-
+from typing import List
 
 def test_shape():
     x=torch.rand([1,3,32,32],dtype=torch.float,device="cpu")
@@ -20,19 +20,18 @@ def test_shape():
     down_strides=[2,2,2]
     use_down_samples=[True,True,False]
 
-    resnet=Resnet(
-        patch_size=patch_size,
-        in_channels=in_channels,
-        kernel_sizes=kernel_sizes,
-        embed_dims=embed_dims,
-        block_depth=block_depth,
-        down_strides=down_strides,
-        use_down_smaples=use_down_samples
+    conv_next=ConvNeXt(
+        channels=[3,64,128,256,256],
+        kernel_size=[3,3,3],
+        block_depth=[3,9,6],
+        down_strides=[2,2,2],
+        use_down_samples=[True,True,False],
+        patch_stride=2
     )
 
-    ft:torch.Tensor=resnet(x)
+    fts:List[torch.Tensor]=conv_next(x)
 
-    print(ft.shape)
+    print(fts[-1].shape)
 
 
 test_shape()
